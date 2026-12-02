@@ -1,0 +1,54 @@
+:root{font-family:Inter,Arial,sans-serif;color:#f4eee4;background:#11100e;--panel:#1d1a16;--line:#393127;--gold:#c9a66b;--muted:#aaa196}*{box-sizing:border-box}body{margin:0}a{color:var(--gold)}header{height:76px;padding:0 max(24px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#171511}.brand{font-weight:900;letter-spacing:3px;font-size:22px}.brand span{color:var(--gold);font-size:12px}.wrap{max-width:1180px;margin:38px auto;padding:0 22px}.wrap h1{font-size:34px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:25px 0}.stat,.panel,.login form{background:var(--panel);border:1px solid var(--line);padding:22px;border-radius:10px}.stat small{display:block;color:var(--muted)}.stat strong{display:block;font-size:27px;margin-top:8px;color:var(--gold)}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}.tabs button,.panel button,.login button{border:0;border-radius:6px;background:var(--gold);color:#17130d;padding:11px 16px;font-weight:800;cursor:pointer}.tabs button{background:#29241d;color:#eee}.tabs button.active{background:var(--gold);color:#17130d}.panel{display:none;overflow:auto}.panel.active{display:block}.panel h2{margin-top:0}.panel-head{display:flex;align-items:center;justify-content:space-between}.panel table{width:100%;border-collapse:collapse;min-width:700px}.panel th,.panel td{text-align:left;padding:12px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}.panel th{color:var(--gold)}.panel select,.product-form input,.product-form select,.login input{width:100%;padding:11px;background:#12110f;border:1px solid var(--line);color:#fff;border-radius:5px}.panel button.small{padding:7px 10px;margin:2px;font-size:12px}.panel button.secondary{background:#39332a;color:#eee}.product-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:18px;margin:15px 0;background:#15130f;border:1px solid var(--line)}label{display:block;color:var(--muted);font-size:12px}label input,label select{display:block;margin-top:7px}.product-form>div{display:flex;gap:8px;align-items:end}.notice{padding:12px;background:#3a2e1c;border:1px solid #70582f;margin:15px 0;border-radius:6px}.login{min-height:100vh;display:grid;place-items:center;padding:20px}.login form{width:min(420px,100%)}.login h1{margin-bottom:5px}.login p,.login small{color:var(--muted);line-height:1.6}.login label{margin:18px 0}.login button{width:100%;margin:10px 0}.login small{display:block;text-align:center}.empty{color:var(--muted);padding:20px}@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}header{padding:0 15px;font-size:12px}.wrap{margin:22px auto}.product-form{grid-template-columns:1fr}.panel-head{align-items:flex-start;gap:10px}}
+.product-form[hidden]{display:none!important}
+
+.admin-dialog{width:min(520px,calc(100% - 28px));padding:0;border:1px solid #514536;border-radius:14px;background:#1d1a16;color:#f4eee4;box-shadow:0 24px 80px rgba(0,0,0,.55)}
+.admin-dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(3px)}
+.admin-dialog-card{padding:28px}
+.dialog-kicker{margin:0 0 9px;color:var(--gold);font-size:10px;font-weight:800;letter-spacing:2px}
+.admin-dialog-card h2{margin:0 0 10px;font-size:24px}
+.dialog-copy{margin:0;color:var(--muted);line-height:1.65;font-size:14px}
+.dialog-customer{display:grid;gap:13px;margin:20px 0;padding:17px;border:1px solid var(--line);border-radius:9px;background:#15130f}
+.dialog-customer div{display:grid;gap:5px}
+.dialog-customer small{color:var(--muted);font-size:10px;letter-spacing:1.4px}
+.dialog-customer strong{font-size:14px;overflow-wrap:anywhere}
+.admin-dialog-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:22px}
+.admin-dialog-actions button{min-width:105px}
+.admin-dialog-actions button.secondary{background:#39332a;color:#eee}
+.admin-dialog-actions button:disabled{opacity:.6;cursor:wait}
+
+/* Keep product/review action controls compact, aligned, and visually consistent. */
+.action-buttons{display:flex;align-items:center;justify-content:flex-start;gap:5px;flex-wrap:nowrap;white-space:nowrap}
+.panel td .action-buttons{min-width:max-content}
+.panel button.small{padding:6px 9px;margin:0;font-size:11px;line-height:1.25;border-radius:6px}
+
+/* Product availability confirmation dialog */
+#availability-confirm-dialog .dialog-customer{margin-top:18px}
+#availability-confirm-dialog #approve-availability-confirm{min-width:130px}
+#availability-confirm-dialog .admin-dialog-actions button{transition:transform .15s ease,filter .15s ease}
+#availability-confirm-dialog .admin-dialog-actions button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+#availability-confirm-dialog .admin-dialog-actions button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* Permanent product deletion confirmation */
+#delete-product-confirm-dialog .admin-dialog-actions button{transition:transform .15s ease,filter .15s ease}
+#delete-product-confirm-dialog .admin-dialog-actions button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+#delete-product-confirm-dialog .admin-dialog-actions button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* Consistent button styling for availability and delete confirmation dialogs. */
+.admin-dialog-actions button{
+  border:0;
+  border-radius:6px;
+  background:var(--gold);
+  color:#17130d;
+  padding:11px 16px;
+  font:inherit;
+  font-size:13px;
+  font-weight:800;
+  cursor:pointer;
+  min-height:40px;
+}
+.admin-dialog-actions button.secondary{
+  background:#29241d;
+  color:#f4eee4;
+  border:1px solid var(--line);
+}
+.admin-dialog-actions button:disabled{opacity:.6;cursor:wait}

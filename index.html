@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11100e">
+  <meta name="description" content="MHL Coffee — carefully brewed coffee, warm moments, and a place to slow down.">
+  <title>MHL | مهل Coffee</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- =====================================================================
+       JAVASCRIPT LIBRARIES 
+       - html2canvas: Used to capture and download booking screenshots
+       - script.js: Main application logic (deferred until HTML finishes parsing)
+       ===================================================================== -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+  <script src="script.js?v=20261126-menu-sync-3" defer></script>  <!--//call script.js-->
+</head>
+<body data-page="home">
+  <!-- Site header and navigation -->
+  <header class="header">
+    <nav class="navbar container" aria-label="Main navigation">
+      <!-- Brand Logo -->
+      <a href="#home" class="logo" aria-label="MHL Coffee home">MHL <span>| مهل</span></a>
+      <!-- Hamburger Menu Button (Visible on Mobile/Tablet viewports) -->
+      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+      <!-- Main Navigation Links -->
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#menu">Menu</a></li>                                                                                    
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#rewards">Rewards</a></li>
+        <li><a href="#booking">Book a Table</a></li>
+        <li>
+          <a href="orders.html" class="orders-nav">
+    <!-- Dynamic Cart Badge => script.js automatically updates the count-->
+             My Orders <span class="cart-count" id="cart-count">0</span></a></li>
+      </ul>
+    <!-- Dark / Light Mode Toggle Button -->      
+      <button class="theme-toggle" type="button" aria-label="Switch color theme">
+        <span class="theme-icon" aria-hidden="true">☾</span></button>
+    <!-- Primary Header Call To Action (CTA) for booking-->
+      <a class="nav-cta" href="#booking">Reserve Now <span>↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+     <!-- =====================================================================
+          HERO SECTION (ABOVE THE FOLD)
+         First impression banner with brand slogan, value proposition, 
+         and quick action buttons to explore the menu or book a table
+         ===================================================================== -->
+    <section class="hero" id="home">
+      <div class="hero-overlay"></div>
+      <div class="hero-content container">
+        <p class="eyebrow"><span></span> YOUR DAILY MOMENT OF CALM <span></span></p>
+        <h1>Good coffee.<br><em>Better moments.</em></h1>
+        <p class="hero-description">Slow down, take a sip, and make yourself at home. Thoughtfully brewed coffee and warm hospitality, every day.</p>
+        <!-- Primary & Secondary Hero Buttons -->
+        <div class="hero-actions">
+          <a href="#menu" class="main-btn">Explore Our Menu <span>↗</span></a>
+          <a href="#booking" class="text-link">Find your table <span>→</span></a>
+        </div>
+        <div class="hero-note"><span class="note-line"></span> FRESHLY BREWED · MADE WITH CARE</div>
+      </div>
+    </section>
+
+<!-- =====================================================================
+         3. our STORY & PROMOTIONAL VIDEO SECTION
+         Two-column layout: Brand narrative on the left, autoplay muted video 
+         ===================================================================== -->
+  <section class="video-section section-pad" id="our-story">
+      <div class="container story-layout">
+        <!-- our Story Text -->
+        <div class="story-copy">
+          <p class="section-kicker">A LITTLE ABOUT US</p>
+          <h2>Our <em>Story</em></h2>
+          <p>At MHL, we believe the best moments don't need to be rushed. They're found in the first aroma of freshly ground coffee and the comfort of a place that feels familiar.</p>
+          <p>Every cup is prepared with care, thoughtful ingredients, and a passion for the little details that turn an everyday coffee into something worth remembering.</p>
+          <p>Whether you're meeting friends, taking a quiet break, or finding your new favorite drink, there's always a place for you here.</p>
+          <p class="story-signature">MHL Coffee — made for your moments.</p>
+        </div>
+
+        <!-- Promotional Video -->
+        <div class="story-media">
+          <div class="video-frame" id="brand-video-frame">
+            <video class="brand-video" id="brand-video" playsinline preload="metadata" muted autoplay loop disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback">
+              <source src="video/mhl-coffee.mp4" type="video/mp4">
+              Your browser does not support HTML video.
+            </video>
+            <button class="video-play-overlay" id="brand-video-play" type="button" aria-label="Play MHL coffee video"><span aria-hidden="true">▶</span></button>
+            <div class="video-error" id="brand-video-error" hidden>Video could not be loaded. Please check that the local video file is present.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Homepage: featured menu cards and category filters
+     dynamic grid populated via **JavaScript** (data-preview="true") -->
+    <section class="menu-section section-pad" id="menu">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">MADE FOR YOUR MOOD</p>
+            <h2>Our <em>Menu</em></h2>
+          </div>
+        </div>
+        <!-- Category Filter Buttons (Handled by JS event listeners) -->
+        <div class="menu-filters home-category-row" role="group" aria-label="Filter menu">
+          <button class="filter-btn active" data-filter="all">All Menu</button>
+          <button class="filter-btn" data-filter="hot">Hot</button>
+          <button class="filter-btn" data-filter="cold">Cold</button>
+          <button class="filter-btn" data-filter="dessert">Desserts</button>
+        </div>
+        <div class="menu-grid" id="menu-grid" data-preview="true">
+        </div>
+
+        <!-- Link to Full Dedicated Menu Page -->
+        <div class="menu-more">
+         <a class="outline-btn" href="menu.html">View Full Menu ↗</a></div>
+      </div>
+    </section>
+
+
+    <!-- Homepage: customer review  and review submission form -->
+    <section class="reviews-section section-pad" id="reviews">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="section-kicker">KIND WORDS, GOOD PEOPLE</p>
+          <h2>Guest <em>reviews</em></h2>
+        </div>
+          <div class="review-score">
+            <strong>4.9</strong>
+            <span>★★★★★<small>LOVED BY OUR GUESTS</small></span>
+          </div>
+        </div>
+
+        <!-- Dynamic Reviews Grid (Populated via LocalStorage / JS) -->
+        <div class="reviews-grid" id="reviews-grid"></div>
+
+        <!--  add review Collapsible Review Submission Form -->
+        <div class="add-review-wrap">
+          <button class="outline-btn" id="review-toggle" aria-expanded="false" aria-controls="review-form">+ Leave a review</button>
+          <form class="review-form hidden" id="review-form">
+            <h3>Share your experience</h3>
+            <div class="form-row"><label>Your name 
+              <input name="reviewer" required minlength="2" placeholder="Your name">
+            </label>
+            <label>Your rating
+              <select name="rating"> <!-- js-->
+                <option value="5">5 — Excellent</option>
+                <option value="4">4 — Very good</option>
+                <option value="3">3 — Good</option>
+                <option value="2">2 — Fair</option>
+                <option value="1">1 — Needs improvement</option>
+              </select></label></div>
+            <label>Your review
+              <textarea name="review" rows="3" required minlength="8" placeholder="Tell us what you enjoyed..."></textarea>
+            </label>
+            <button class="main-btn" type="submit">Post Review <span>→</span></button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Homepage: visit invitation and booking call to action -->
+    <section class="visit-strip">
+      <div class="container visit-inner"><div><p class="section-kicker">YOUR NEXT GOOD MOMENT</p>
+      <h2>Come for the coffee.<br><em>Stay for the feeling.</em></h2></div>
+      <a href="#booking" class="main-btn">Book Your Visit <span>↗</span></a></div>
+    </section>
+
+    <!-- Homepage: loyalty points and reward progress -->
+     <!-- =====================================================================
+         LOYALTY & REWARDS PROGRESS SECTION
+         Tracks user points (25 pts/order up to 200 pts) with a dynamic progress 
+         bar and unlocks a claim button once the goal is reached
+         ===================================================================== -->
+    <section class="rewards-section section-pad" id="rewards">
+      <div class="container rewards-panel">
+        <p class="section-kicker">A LITTLE EXTRA IN EVERY VISIT</p>
+        <h2>Your coffee.<br><em>Your rewards.</em></h2>
+        <p>Earn 25 points for each completed order. Collect 200 points and enjoy a drink on us.</p>
+
+        <!-- Dynamic Points Counter & Animated Progress Bar -->
+        <div class="rewards-progress">
+          <div class="progress-label">
+          <span>Your progress</span>
+          <strong id="rewards-points">0 / 200 points</strong>
+        </div>
+        <div class="progress-track">
+          <span id="rewards-bar"></span></div>
+        </div>
+
+        <!-- Hidden Button Revealed Automatically at 200+ Points -->
+        <button class="main-btn reward-claim-btn" id="reward-claim" type="button" hidden>
+          Goal achieved — claim your free drink
+        </button>
+      </div></section>
+
+    <!-- Homepage: table reservation details and form -->
+  <section class="booking-section section-pad" id="booking">
+      <div class="container booking-grid">
+        <!-- Cafe Information & Opening Hours -->
+        <div class="booking-copy">
+          <p class="section-kicker">SAVE YOURSELF A SEAT</p>
+          <h2>Your table<br>is <em>waiting.</em></h2>
+          <p>Planning a catch-up, a quiet afternoon, or a little celebration? Tell us when you're coming and we'll save you a spot.</p>
+          <div class="booking-detail">
+            <span class="detail-icon">✳</span>
+            <div>
+              <strong>A place to unwind</strong>
+              <small>Good coffee, comfortable corners, and friendly faces.</small>
+            </div>
+          </div>
+          <div class="booking-detail">
+            <span class="detail-icon">◷</span>
+            <div>
+              <strong>Opening hours</strong>
+              <small>Daily · 9:00 AM – 11:00 PM</small>
+            </div>
+          </div>
+        </div>
+
+    <!-- Reservation Form with Built-in HTML5 & JS Validation -->
+        <form class="booking-form" id="booking-form">
+          <p class="form-kicker">BOOK A TABLE</p>
+          <h3>Make a reservation</h3>
+          
+          <!-- Row 1: Customer Name & Saudi Mobile Number (+966 5...) -->
+          <div class="form-row">
+            <label>Full name
+              <input type="text" name="name" placeholder="Your name" autocomplete="name" required minlength="2">
+            </label>
+            <label>Phone number
+              <div class="phone-field">
+                <span aria-hidden="true">+966 5</span>
+                <input type="tel" name="phone" inputmode="numeric" autocomplete="off" placeholder="X XXX XXXX" maxlength="8" pattern="[0-9]{8}" aria-label="Enter 8 digits after +966 5" required>
+              </div>
+            </label>
+          </div>
+
+          <!-- Row 2: Reservation Date & Time (Restricted to opening hours 09:00 - 23:00) -->
+          <div class="form-row">
+            <label>Date
+              <input type="date" name="date" id="booking-date" required>
+            </label>
+            <label>Time
+              <input type="time" name="time" id="booking-time" min="09:00" max="23:00" required> 
+            </label>
+          </div>
+
+          <!-- Guest Number  Selector -->
+          <label>Number of guests
+            <select name="guests" required>
+              <option value="1"selected>1 guest</option>
+              <option value="2">2 guests</option>
+              <option value="3">3 guests</option>
+              <option value="4">4 guests</option>
+              <option value="5">5 guests</option>
+              <option value="6">6 guests</option>
+              <option value="7">7 guests</option>
+              <option value="8">8 guests</option>
+            </select>
+          </label>
+
+          <!-- Optional Special request  Notes -->
+          <label>Special request <span class="optional">(optional)</span>
+            <textarea name="notes" rows="3" placeholder="Anything we should know?"></textarea>
+          </label>
+
+          <!-- Submit Button & Live Status Feedback Message -->
+          <div class="booking-submit-row">
+            <button class="main-btn submit-btn" type="submit">Confirm Reservation <span>→</span></button>
+          </div>
+          <p class="form-message" id="booking-message" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <!-- Shared footer: navigation, café details, and social links -->
+ <footer class="footer" id="contact">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="logo">MHL <span>| مهل</span></a>
+        <p>A little pause in your day.<br>Made better with coffee.</p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <a href="#home">Home</a>
+        <a href="#menu">Our Menu</a>
+        <a href="#booking">Book a Table</a>
+        <a href="#reviews">Reviews</a>
+      </div>
+      <div>
+        <h3>Visit Us</h3>
+        <p>MHL Corner, King Abdulaziz Rd, Riyadh 12211</p>
+        <p>Daily · 9 AM – 11 PM</p>
+        <p>+966 51 234 5678</p>
+      </div>
+      <div>
+        <h3>Stay Connected</h3>
+        <span class="footer-static-link">Instagram ↗</span>
+        <span class="footer-static-link">Facebook ↗</span>
+        <span class="footer-static-link">Email us ↗</span>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> MHL Coffee. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       10. INTERACTIVE MODALS / DIALOGS (NATIVE HTML5 <dialog> ELEMENTS)
+       ===================================================================== -->
+       
+  <!-- MODAL A: LOYALTY REWARD REDEMPTION DIALOG
+       Displays customer details & points proof; supports image download via html2canvas -->
+  <dialog class="customize-dialog reward-dialog" id="reward-dialog" aria-labelledby="reward-dialog-title">
+    <form method="dialog" class="dialog-close"><button aria-label="Close">×</button></form>
+    <div class="dialog-content">
+      <p class="section-kicker">YOUR REWARD IS READY</p>
+      <h2 id="reward-dialog-title">Your free drink awaits</h2>
+      <div class="reward-proof">
+        <p><small>CUSTOMER NAME</small><strong id="reward-customer-name">Loading...</strong></p>
+        <p><small>PHONE NUMBER</small><strong id="reward-customer-phone">Loading...</strong></p>
+        <p><small>REWARD POINTS</small><strong id="reward-customer-points">200 Points</strong></p>
+      </div>
+      <p class="form-note" id="reward-request-note">Show this confirmation to the café team.</p>
+      <!-- Buttons ignored during screenshot capture (data-html2canvas-ignore) -->
+      <div class="reward-dialog-actions" data-html2canvas-ignore="true">
+        <button class="main-btn" type="button" id="reward-dialog-get">Get Reward</button>
+        <button class="outline-btn" type="button" id="reward-dialog-download">Download</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL B: REVIEW SUBMISSION CONFIRMATION DIALOG -->
+  <dialog class="customize-dialog review-success-dialog" id="review-success-dialog">
+    <form method="dialog" class="dialog-close"><button aria-label="Close">×</button></form>
+    <div class="dialog-content">
+      <p class="section-kicker">MHL COFFEE</p>
+      <h2>Thank you for your review!</h2>
+      <p class="reward-instructions">Your feedback means a lot to us. We appreciate you taking the time to share your experience.</p>
+      <button class="main-btn" type="button" id="review-success-close">Done</button>
+    </div>
+  </dialog>
+
+  <!-- MODAL C: TABLE BOOKING CONFIRMATION DIALOG
+       Generates a unique booking reference code and lets the user save a screenshot -->
+  <dialog class="customize-dialog" id="booking-success-dialog" aria-labelledby="booking-success-title">
+    <form method="dialog" class="dialog-close"><button aria-label="Close">×</button></form>
+    <div class="dialog-content">
+      <p class="section-kicker">THANK YOU FOR CHOOSING MHL</p>
+      <h2 id="booking-success-title">Your reservation request is saved</h2>
+      <p class="reward-instructions">We appreciate you choosing our café. Keep your booking number and show it to our team when you arrive.</p>
+      <p class="booking-code-line">Booking Number: <strong id="booking-code-value"></strong></p>
+      <div class="booking-dialog-actions" data-html2canvas-ignore="true">
+        <button class="main-btn booking-done-btn" type="button" id="booking-success-close">Done</button>
+        <button class="outline-btn booking-screenshot-btn" type="button" id="booking-screenshot"><span aria-hidden="true">▣</span> Save Screenshot</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL D: DRINK CUSTOMIZATION & ADD-TO-CART DIALOG
+       Allows users to select milk type, sugar level, cup size, and quantity 
+       with real-time price calculation before adding to orders -->
+  <dialog class="customize-dialog" id="customize-dialog">
+    <form method="dialog" class="dialog-close"><button aria-label="Close">×</button></form>
+    <div class="dialog-content">
+      <p class="section-kicker">MAKE IT YOURS</p>
+      <h2 id="custom-title">Customize your drink</h2>
+      <form id="customize-form">
+        <input type="hidden" name="productId" id="custom-product-id">
+
+        <!-- Option 1: Milk Type Selection -->
+        <fieldset class="choice-group">
+          <legend>Milk type</legend>
+          <div class="radio-options">
+            <label><input type="radio" name="milk" value="Whole milk" checked><span>Whole milk</span></label>
+            <label><input type="radio" name="milk" value="Skimmed milk"><span>Skimmed milk</span></label>
+            <label><input type="radio" name="milk" value="Oat milk"><span>Oat milk</span></label>
+            <label><input type="radio" name="milk" value="Almond milk"><span>Almond milk</span></label>
+          </div>
+        </fieldset>
+
+        <!-- Option 2: Sugar Level Selection -->
+        <fieldset class="choice-group">
+          <legend>Sugar level</legend>
+          <div class="radio-options">
+            <label><input type="radio" name="sugar" value="No sugar"><span>No sugar</span></label>
+            <label><input type="radio" name="sugar" value="Low"><span>Low</span></label>
+            <label><input type="radio" name="sugar" value="Regular" checked><span>Regular</span></label>
+            <label><input type="radio" name="sugar" value="Extra"><span>Extra</span></label>
+          </div>
+        </fieldset>
+
+        <!-- Option 3: Cup Size Selection (Adds +4 SAR for Large) -->
+        <fieldset class="choice-group">
+          <legend>Size</legend>
+          <div class="radio-options">
+            <label><input type="radio" name="size" value="0" checked><span>Regular</span></label>
+            <label><input type="radio" name="size" value="4"><span>Large (+ SAR 4)</span></label>
+          </div>
+        </fieldset>
+
+        <!-- Quantity Input & Dynamic Total Price Display -->
+        <label>Quantity
+          <input type="number" name="quantity" min="1" max="20" value="1" required>
+        </label>
+        <p class="dialog-price" id="custom-price"></p>
+
+        <button class="main-btn" type="submit">Add to My Orders</button>
+      </form>
+    </div>
+  </dialog>
+</body>
+</html>

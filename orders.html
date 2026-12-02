@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#11100e"><meta name="description" content="Review your MHL Coffee order selection.">
+  <title>My Orders | MHL Coffee</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"><script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script><script src="script.js?v=20261126-menu-sync-3" defer></script>
+</head>
+<body data-page="orders">
+  <!-- Site header and navigation -->
+  <header class="header"><nav class="navbar container" aria-label="Main navigation">
+    <a href="index.html#home" class="logo">MHL <span>| مهل</span></a>
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="nav-links"><li><a href="index.html#home">Home</a></li>
+    <li><a href="index.html#menu">Menu</a></li>
+    <li><a href="index.html#reviews">Reviews</a></li>
+    <li><a href="index.html#rewards">Rewards</a></li>
+    <li><a href="index.html#booking">Book a Table</a></li>
+    <li><a class="active orders-nav" href="orders.html">My Orders <span class="cart-count">0</span></a></li></ul>
+    <button class="theme-toggle" type="button" aria-label="Switch color theme"><span class="theme-icon" aria-hidden="true">☾</span></button>
+    <a class="nav-cta" href="index.html#booking">Reserve Now <span>↗</span></a>
+  </nav></header>
+  <!-- Order summary and loyalty progress -->
+  <!-- My Orders page: selected items, order total, and loyalty progress -->
+  <main class="inner-page section-pad"><div class="container">
+    <p class="section-kicker">YOUR SELECTION</p><div class="orders-heading-row"><h1>My <em>Orders</em></h1></div>
+    <div class="orders-copy-row"><p class="heading-copy">Everything you picked, customized just the way you like it.</p>
+    <div class="orders-actions-inline"><a class="main-btn add-another-order" href="index.html#menu">Add Another Order <span>↗</span></a></div></div>
+     <div id="orders-list" class="orders-list"></div><div class="order-summary"><strong>Total: <span id="order-total">SAR 0</span></strong> <!-- auto update -->
+    <button id="confirm-order" class="main-btn" type="button">Confirm Order ↗</button>
+    <p id="order-message" class="form-message" role="status" aria-live="polite"></p></div>
+    <section class="rewards-panel rewards-compact"><p class="section-kicker">YOUR REWARDS</p><h2>Your coffee. <em>Your rewards.</em></h2><p>Earn 25 points for each completed order. 200 points unlock a free drink.</p><strong id="rewards-points">0 / 200 points</strong><div class="progress-track"><span id="rewards-bar"></span></div><button class="main-btn reward-claim-btn" id="reward-claim" type="button" hidden>Goal achieved — claim your free drink</button></section>
+  </div></main>
+  <!-- Loyalty reward instructions dialog -->
+  <!-- Reward dialog: instructions for claiming the loyalty reward -->
+  <dialog class="customize-dialog reward-dialog" id="reward-dialog" aria-labelledby="reward-dialog-title"><form method="dialog" class="dialog-close"><button aria-label="Close">×</button></form><div class="dialog-content"><p class="section-kicker">YOUR REWARD IS READY</p><h2 id="reward-dialog-title">Your free drink awaits</h2><div class="reward-proof"><p><small>CUSTOMER NAME</small><strong id="reward-customer-name">Loading...</strong></p><p><small>PHONE NUMBER</small><strong id="reward-customer-phone">Loading...</strong></p><p><small>REWARD POINTS</small><strong id="reward-customer-points">200 Points</strong></p></div><p class="form-note" id="reward-request-note">Show this confirmation to the café team.</p><div class="reward-dialog-actions" data-html2canvas-ignore="true"><button class="main-btn" type="button" id="reward-dialog-get">Get Reward</button><button class="outline-btn" type="button" id="reward-dialog-download">Download</button></div></div></dialog>
+  <!-- Successful order confirmation dialog -->
+  <!-- Order dialog: successful order confirmation -->
+  <dialog class="order-success-dialog" id="order-success-dialog" aria-labelledby="order-success-title">
+    <form method="dialog" class="dialog-close"><button aria-label="Close">×</button></form>
+    <div class="order-success-content">
+      <span class="order-success-icon" aria-hidden="true">✓</span>
+      <p class="section-kicker">THANK YOU FOR CHOOSING MHL</p>
+      <h2 id="order-success-title">Your order is confirmed!</h2>
+      <p>Your order has been received. It will be ready in just a few minutes. Thank you for your patience!</p>
+      <button class="main-btn" type="button" id="order-success-close">Got it</button>
+    </div>
+  </dialog>
+  <!-- Saudi mobile number confirmation dialog -->
+  <!-- Phone dialog: Saudi mobile number verification before confirmation -->
+  <dialog class="phone-dialog" id="phone-dialog" aria-labelledby="phone-title">
+    <form id="phone-form" class="phone-dialog-content">
+      <button class="phone-dialog-close" type="button" aria-label="Close">×</button>
+      <p class="section-kicker">ONE LAST STEP</p>
+      <h2 id="phone-title">Confirm your <em>order</em></h2>
+      <label for="customer-name">Full name</label><input id="customer-name" name="name" type="text" minlength="2" maxlength="120" required placeholder="Your name">
+      <label for="customer-phone">Phone number</label>
+      <div class="phone-field"><span aria-hidden="true">+966 5</span><input id="customer-phone" name="phone" type="tel" inputmode="numeric" autocomplete="off" placeholder="XXXXXXXX" maxlength="8" pattern="[0-9]{8}" required></div>
+      <p id="phone-error" class="form-message" role="alert"></p>
+      <button class="main-btn" type="submit">Confirm order</button>
+    </form>
+  </dialog>
+  <!-- Product customization dialog -->
+  <!-- Product dialog: edit the options of an item in the order -->
+  <dialog class="customize-dialog" id="customize-dialog"><form method="dialog" class="dialog-close"><button aria-label="Close">×</button></form><div class="dialog-content"><p class="section-kicker">MAKE IT YOURS</p><h2 id="custom-title">Customize your drink</h2><form id="customize-form"><input type="hidden" name="productId" id="custom-product-id"><fieldset class="choice-group"><legend>Milk type</legend><div class="radio-options"><label><input type="radio" name="milk" value="Whole milk" checked><span>Whole milk</span></label><label><input type="radio" name="milk" value="Skimmed milk"><span>Skimmed milk</span></label><label><input type="radio" name="milk" value="Oat milk"><span>Oat milk</span></label><label><input type="radio" name="milk" value="Almond milk"><span>Almond milk</span></label></div></fieldset><fieldset class="choice-group"><legend>Sugar level</legend><div class="radio-options"><label><input type="radio" name="sugar" value="No sugar"><span>No sugar</span></label><label><input type="radio" name="sugar" value="Low"><span>Low</span></label><label><input type="radio" name="sugar" value="Regular" checked><span>Regular</span></label><label><input type="radio" name="sugar" value="Extra"><span>Extra</span></label></div></fieldset><fieldset class="choice-group"><legend>Size</legend><div class="radio-options"><label><input type="radio" name="size" value="0" checked><span>Regular</span></label><label><input type="radio" name="size" value="4"><span>Large (+ SAR 4)</span></label></div></fieldset><label>Quantity<input type="number" name="quantity" min="1" max="20" value="1" required></label><p class="dialog-price" id="custom-price"></p><button class="main-btn" type="submit">Add to My Orders</button></form></div></dialog>
+</body></html>
